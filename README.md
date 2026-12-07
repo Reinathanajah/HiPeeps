@@ -1,9 +1,5 @@
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/hipeeps_stack_banner_dark.png" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/hipeeps_stack_banner_light.png" />
-    <img src="assets/hipeeps_stack_banner_light.png" width="860" alt="HiPeeps and Technology Stack" />
-  </picture>
+  <img src="assets/hipeeps_stack_banner_dark.png" width="860" alt="HiPeeps and Technology Stack" />
 
   # HiPeeps
 
