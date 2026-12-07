@@ -1,0 +1,53 @@
+{
+  "name": "hipeeps",
+  "version": "1.0.0",
+  "description": "HiPeeps - Real-Time Spatial Social Radar, Live Map, Messaging, Reels, and Voice Navigation Platform",
+  "private": true,
+  "packageManager": "npm@9.0.0",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "postinstall": "npm run db:generate",
+    "predev": "npm run db:generate",
+    "dev": "npx turbo run dev",
+    "dev:backend": "npm run dev --workspace=backend",
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "build": "npm run build --workspaces",
+    "build:backend": "npm run build --workspace=backend",
+    "build:frontend": "npm run build --workspace=frontend",
+    "start": "npm run start --workspace=backend",
+    "start:frontend": "npm run start --workspace=frontend",
+    "lint": "npm run lint --workspaces",
+    "test": "npm run test:api --workspace=backend",
+    "test:modularity": "node scripts/test/run-modularity-tests.mjs",
+    "audit:modularity": "node scripts/audit/modularity-audit.mjs --check",
+    "db:generate": "npm run db:generate --workspace=backend",
+    "db:migrate": "npm run db:migrate --workspace=backend",
+    "db:push": "npm run db:push --workspace=backend",
+    "db:pull": "npm run db:pull --workspace=backend",
+    "db:studio": "npm run db:studio --workspace=backend",
+    "install-all": "npm install",
+    "test:sandbox": "node --test backend/tests/hipeeps_auth_sandbox.test.mjs frontend/tests/hipeeps_auth_sandbox.test.mjs",
+    "seed:sandbox": "node scripts/seed-hipeeps-sandbox.mjs",
+    "provision:upstash": "node scripts/provision-upstash-redis.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "automotive",
+    "community",
+    "events",
+    "telemetry"
+  ],
+  "devDependencies": {
+    "turbo": "^2.9.9",
+    "sinon": "^19.0.2",
+    "msw": "^2.7.3"
+  },
+  "dependencies": {
+    "sharp": "^0.34.5"
+  }
+}

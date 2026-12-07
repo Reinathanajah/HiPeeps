@@ -1,0 +1,296 @@
+.dc-conn-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dc-conn-platform {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.3;
+}
+
+.dc-conn-handle {
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.4);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dc-conn-row:not(.connected) .dc-conn-handle {
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.dc-conn-row.connected .dc-conn-handle {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* CTA button */
+/* CTA Button styled as a high-fidelity glassmorphic box */
+.dc-action-btn {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-top: 14px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border-radius: 10px !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: none !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark Mode Button States */
+.snap-tactical-map.dark-theme .dc-action-btn,
+.dark-theme .dc-action-btn {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+}
+
+.snap-tactical-map.dark-theme .dc-action-btn:hover,
+.dark-theme .dc-action-btn:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+  transform: translateY(-1.5px) !important;
+  box-shadow: none !important;
+}
+
+/* Light Mode Button States */
+.snap-tactical-map:not(.dark-theme) .dc-action-btn,
+.light-theme .dc-action-btn {
+  background: rgba(0, 0, 0, 0.03) !important;
+  border: 1px solid rgba(0, 0, 0, 0.06) !important;
+  color: #000000 !important;
+}
+
+.snap-tactical-map:not(.dark-theme) .dc-action-btn:hover,
+.light-theme .dc-action-btn:hover {
+  background: rgba(0, 0, 0, 0.06) !important;
+  border-color: rgba(0, 0, 0, 0.12) !important;
+  color: #000000 !important;
+  transform: translateY(-1.5px) !important;
+  box-shadow: none !important;
+}
+
+/* Legacy popup classes kept for HQ & Event popups */
+@keyframes modalBlobDriftA {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  33% {
+    transform: translate3d(14px, -18px, 0) scale(1.15);
+  }
+
+  66% {
+    transform: translate3d(-10px, 12px, 0) scale(0.92);
+  }
+}
+
+@keyframes modalBlobDriftB {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.08);
+  }
+
+  33% {
+    transform: translate3d(-16px, 14px, 0) scale(0.9);
+  }
+
+  66% {
+    transform: translate3d(12px, -12px, 0) scale(1.18);
+  }
+}
+
+.tactical-card {
+  position: relative;
+  width: 280px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: 18px !important;
+  background: rgba(10, 15, 30, 0.45) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  color: #fff;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.15) !important;
+}
+
+.card-dynamic-blobs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+  border-radius: 18px;
+}
+
+.card-dynamic-blob-1 {
+  position: absolute;
+  top: -20%;
+  left: -20%;
+  width: 70%;
+  height: 70%;
+  border-radius: 50%;
+  filter: blur(44px);
+  will-change: transform;
+  animation: modalBlobDriftA 8s ease-in-out infinite;
+}
+
+.card-dynamic-blob-2 {
+  position: absolute;
+  bottom: -25%;
+  right: -20%;
+  width: 70%;
+  height: 70%;
+  border-radius: 50%;
+  filter: blur(44px);
+  will-change: transform;
+  animation: modalBlobDriftB 10s ease-in-out infinite 1.5s;
+}
+
+.scanlines {
+  display: none;
+}
+
+.popup-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: rgba(0, 0, 0, 0.2);
+  position: relative;
+  z-index: 10;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.hq-badge,
+.event-badge {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.2));
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 14, 39, 0.6);
+  color: var(--border-color, #fff);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.event-card {
+  transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.popup-video {
+  width: 100%;
+  height: 158px;
+  overflow: hidden;
+  position: relative;
+  background: transparent;
+  transition: height 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.popup-video img,
+.popup-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.popup-status {
+  padding: 12px 16px;
+  background: transparent;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 11px;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.35);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  z-index: 10;
+}
+
+.popup-status.active {
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+}
+
+.popup-status span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  flex-shrink: 0;
+}
+
+.popup-action-wrap {
+  padding: 10px 12px;
+  position: relative;
+  z-index: 10;
+  background: transparent;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.popup-action {
+  display: block;
+  width: 100%;
+  padding: 9px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  color: #fff;
+  transition: background 0.2s;
+  cursor: pointer;
+  border: none;
+}
+
+.popup-action:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.popup-action.disabled {
+  background: rgba(0, 0, 0, 0.3);
+  color: rgba(255, 255, 255, 0.25);
+  cursor: not-allowed;
+}
+
+.popup-action.hq-enter-btn {
+  background: rgba(245, 158, 11, 0.08);
+  color: #f59e0b;
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.popup-tail {
+  width: 3px;
+  height: 20px;
+  margin: 0 auto;
+  opacity: 0.5;
+  border-radius: 2px;
+  background: linear-gradient(to bottom,
+      var(--border-color, #fff),
+      transparent);
+}

@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+:root {
+  --background: #050a14;
+  --foreground: #ededed;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-pixel: var(--font-pixel);
+  --font-rog: var(--font-rog-local), Arial, sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ─── Accessible Focus Indicators for Polygon-Clipped Elements ─── */
+.focus-polygon-ring:focus-visible,
+button.focus-polygon:focus-visible,
+a.focus-polygon:focus-visible {
+  outline: none !important;
+  filter: drop-shadow(0 0 3px #d946ef) drop-shadow(0 0 10px rgba(217, 70, 239, 0.95)) !important;
+}
+
+/* ─── Progressive Accessibility: Respect Reduced-Motion Preference ─── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .will-change-transform {
+    will-change: auto !important;
+  }
+}
+
+/* ─── Global Scrollbar Normalization (Zero Arrow Buttons Anywhere) ─── */
+*::-webkit-scrollbar-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+*::-webkit-scrollbar-corner {
+  display: none !important;
+  background: transparent !important;
+}
+
+/* ─── Completely Hidden Scrollbar (Zero White Track / Zero Gutter, Full Scroll) ─── */
+.no-scrollbar {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* ─── Global Custom Scrollbar (Sleek Transparent, Zero Arrows, No White Track) ─── */
+@supports not selector(::-webkit-scrollbar) {
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(120, 130, 142, 0.35) transparent;
+  }
+}
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px !important;
+  height: 4px !important;
+}
+.custom-scrollbar::-webkit-scrollbar-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+.custom-scrollbar::-webkit-scrollbar-track,
+.custom-scrollbar::-webkit-scrollbar-track-piece {
+  background: transparent !important;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(120, 130, 142, 0.32) !important;
+  border-radius: 9999px !important;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 130, 142, 0.55) !important;
+}
+
+/* ─── Modern Floating Scrollbar for Kalcerians List ─── */
+@supports not selector(::-webkit-scrollbar) {
+  .modern-kalcerian-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(140, 149, 159, 0.4) transparent;
+  }
+}
+.modern-kalcerian-scrollbar::-webkit-scrollbar {
+  width: 5px !important;
+  height: 5px !important;
+}
+.modern-kalcerian-scrollbar::-webkit-scrollbar-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+.modern-kalcerian-scrollbar::-webkit-scrollbar-track,
+.modern-kalcerian-scrollbar::-webkit-scrollbar-track-piece {
+  background: transparent !important;
+  margin: 4px 0 !important;
+  border-radius: 9999px !important;
+}
+.modern-kalcerian-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(120, 130, 142, 0.35) !important;
+  border-radius: 9999px !important;
+  border: 1px solid transparent !important;
+  background-clip: padding-box !important;
+  transition: background 0.2s ease;
+}
+.modern-kalcerian-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 130, 142, 0.65) !important;
+}
+@supports not selector(::-webkit-scrollbar) {
+  .dark .modern-kalcerian-scrollbar,
+  .dark-theme .modern-kalcerian-scrollbar {
+    scrollbar-color: rgba(240, 246, 252, 0.25) transparent;
+  }
+}
+.dark .modern-kalcerian-scrollbar::-webkit-scrollbar-thumb,
+.dark-theme .modern-kalcerian-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(240, 246, 252, 0.25) !important;
+}
+.dark .modern-kalcerian-scrollbar::-webkit-scrollbar-thumb:hover,
+.dark-theme .modern-kalcerian-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(240, 246, 252, 0.5) !important;
+}
+

@@ -1,0 +1,85 @@
+name: HiPeeps CI
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hipeeps-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: HiPeeps / verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: hipeeps_ci_local_only
+          POSTGRES_DB: hipeeps_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Validate Prisma schema
+        run: npx prisma validate --schema backend/prisma/schema.prisma
+
+      - name: Check backend syntax
+        run: npm run build:backend
+
+      - name: Run Sinon and MSW auth sandbox suites
+        run: npm run test:sandbox
+
+      - name: Run backend API and MapPage regression tests
+        env:
+          DATABASE_URL: postgresql://postgres:hipeeps_ci_local_only@127.0.0.1:5432/hipeeps_ci
+          DIRECT_URL: postgresql://postgres:hipeeps_ci_local_only@127.0.0.1:5432/hipeeps_ci
+          TEST_DATABASE_URL: postgresql://postgres:hipeeps_ci_local_only@127.0.0.1:5432/hipeeps_ci
+          REDIS_URL: redis://127.0.0.1:6379
+          TEST_REDIS_URL: redis://127.0.0.1:6379
+          JWT_SECRET: ci-only-secret-key-at-least-thirty-two-characters-long
+          AUTH_SANDBOX_MODE: "true"
+          TEMP_MAP_WHITELIST_ENABLED: "false"
+        run: |
+          npx prisma db push --schema backend/prisma/schema.prisma --skip-generate
+          npm test
+
+      - name: Build frontend Next.js bundle
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:4000/api
+          NEXT_PUBLIC_AUTH_SANDBOX: "true"
+          NEXT_PUBLIC_TEMP_MAP_WHITELIST_ENABLED: "false"
+        run: npm run build:frontend

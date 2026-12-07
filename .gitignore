@@ -1,0 +1,114 @@
+# Dependency directories
+node_modules/
+frontend/node_modules/
+backend/node_modules/
+
+# Build outputs
+build/
+dist/
+.next/
+frontend/.next/
+out/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+.env.*
+backend/.env
+frontend/.env
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+logs/
+*.log
+
+# Coverage outputs
+coverage/
+
+# Local audit and guidance notes (Markdown)
+**/*[Aa][Uu][Dd][Ii][Tt]*.md
+**/*[Gg][Uu][Ii][Dd][Aa][Nn][Cc][Ee]*.md
+AGENT.md
+AGENT*.md
+
+# Agents rules, scratch, and private developer directives (NEVER expose to public)
+.agents/
+.agents/**
+AGENTS.md
+AGENTS*.md
+**/*agent*.md
+**/*agents*.md
+**/*[Aa][Gg][Ee][Nn][Tt]*.md
+**/AGENT*.md
+**/AGENTS*.md
+scratch/
+scratch/**
+scratch/*.md
+scratch/**/*.md
+
+# OS files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Lighthouse audit folders, reports, and summary (from screenshot)
+lighthouse*
+lighthouse*/
+lighthouse*/**
+lighthouse-*
+lighthouse-*/**
+*.report.html
+*.report.json
+summary.md
+**/*[Ss][Uu][Mm][Mm][Aa][Rr][Yy]*.md
+
+# Scratch directory, inspection scripts, and review text (from screenshot)
+scratch/
+scratch/**
+scratch/*
+review_*.txt
+review*.txt
+check_*.cjs
+check_*.js
+update-ikastara.cjs
+
+# Developer notes, instruction dumps, crops, and GIFs (from screenshot)
+1000*
+1000
+ALLNEEDTOIMPLE*
+*ALLNEEDTOIMPLE*
+EDGEINSTRUCTIO*
+*EDGEINSTRUCTIO*
+cat_crop*.png
+cat_crop.png
+cat_crop2.png
+EXABYTE.txt
+*EXABYTE*
+test_mentalist.gif
+*test_mentalist*
+
+# Scratch dark/light previews, map tiles, and imagery (from screenshot)
+scratch_*
+scratch_carto_*
+scratch_dark*
+scratch_light*
+esri.jpg
+/osm.png
+
+.vercel/
+
+# Python scripts
+*.py
+*.pyc
+__pycache__/
+

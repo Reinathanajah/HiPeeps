@@ -1,0 +1,39 @@
+{
+  "name": "hipeeps-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "api/index.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "node --watch api/index.js",
+    "start": "node api/index.js",
+    "lint": "eslint --config eslint.config.mjs .",
+    "build": "node scripts/check-syntax.mjs",
+    "postinstall": "prisma generate",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "db:push": "prisma db push",
+    "db:pull": "prisma db pull",
+    "db:studio": "prisma studio",
+    "test": "npm run test:api",
+    "test:api": "node scripts/run-api-tests.mjs"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.13.0",
+    "argon2": "^0.41.1",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "date-fns": "^4.1.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "ioredis": "^5.3.2",
+    "jsonwebtoken": "^9.0.2",
+    "resend": "^6.12.3"
+  },
+  "devDependencies": {
+    "prisma": "^5.13.0",
+    "sinon": "^19.0.2"
+  }
+}

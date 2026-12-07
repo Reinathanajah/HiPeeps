@@ -1,0 +1,395 @@
+/* ─── LIGHT MODE ─── */
+.snap-tactical-map.light-theme {
+  background: #f2efe9 !important;
+}
+.snap-tactical-map.light-theme .leaflet-container {
+  background: #f2efe9 !important;
+}
+.snap-tactical-map.light-theme .leaflet-tile-pane {
+  filter: none !important;
+}
+.snap-tactical-map.light-theme .leaflet-tile {
+  filter: none !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  max-width: none !important;
+  max-height: none !important;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* ─── DARK MODE ─── */
+.snap-tactical-map.dark-theme {
+  background: #2b2c30 !important;
+}
+/* Base matches filtered OSM land tone so tile transitions never flash black/blank */
+.snap-tactical-map.dark-theme .leaflet-container {
+  background: #2b2c30 !important;
+}
+
+/* Single GPU container filter pass instead of hundreds of per-tile shader layers */
+.snap-tactical-map.dark-theme .leaflet-tile-pane {
+  filter: brightness(0.6) invert(1) contrast(3) hue-rotate(200deg) saturate(0.3) brightness(0.7) !important;
+  will-change: filter;
+}
+
+.snap-tactical-map.dark-theme .leaflet-tile {
+  visibility: visible !important;
+  opacity: 1 !important;
+  max-width: none !important;
+  max-height: none !important;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* ─── Ultra-clean Floating Scrollbar for Kalcerians and Panels ─── */
+@supports not selector(::-webkit-scrollbar) {
+  .modern-kalcerian-scrollbar {
+    scrollbar-width: thin !important;
+    scrollbar-color: rgba(140, 149, 159, 0.4) transparent !important;
+  }
+}
+.modern-kalcerian-scrollbar::-webkit-scrollbar {
+  width: 5px !important;
+  height: 5px !important;
+}
+.modern-kalcerian-scrollbar::-webkit-scrollbar-button,
+.modern-kalcerian-scrollbar::-webkit-scrollbar-button:start,
+.modern-kalcerian-scrollbar::-webkit-scrollbar-button:end {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+.modern-kalcerian-scrollbar::-webkit-scrollbar-corner {
+  display: none !important;
+  background: transparent !important;
+}
+.modern-kalcerian-scrollbar::-webkit-scrollbar-track,
+.modern-kalcerian-scrollbar::-webkit-scrollbar-track-piece {
+  background: transparent !important;
+  margin: 4px 0 !important;
+}
+.modern-kalcerian-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(120, 130, 142, 0.35) !important;
+  border-radius: 9999px !important;
+  border: 1px solid transparent !important;
+  background-clip: padding-box !important;
+  transition: background 0.2s ease !important;
+}
+.modern-kalcerian-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 130, 142, 0.65) !important;
+}
+.dark-theme .modern-kalcerian-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(240, 246, 252, 0.25) !important;
+}
+.dark-theme .modern-kalcerian-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(240, 246, 252, 0.5) !important;
+}
+
+/* Shared */
+.snap-tactical-map .leaflet-pane {
+  background: transparent !important;
+}
+
+.snap-tactical-map .leaflet-tile-pane {
+  opacity: 1.0;
+}
+
+.snap-tactical-map .leaflet-marker-pane,
+.snap-tactical-map .leaflet-popup-pane {
+  opacity: 1 !important;
+}
+
+.snap-tactical-map .leaflet-tile-container {
+  background: transparent !important;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Marker Styles */
+.snap-tactical-map .leaflet-marker-icon {
+  transition: transform 0.2s ease-out !important;
+}
+
+.radar-node {
+  position: relative;
+  width: 48px;
+  height: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* username tooltip matching "Chat Coki" hover box style */
+.radar-nametag {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-100%);
+  white-space: nowrap;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid #000000;
+  color: #000000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: normal;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+  z-index: 40;
+}
+
+.snap-tactical-map.dark-theme .radar-nametag,
+.dark-theme .radar-nametag {
+  background: #000000;
+  border: 1px solid #ffffff;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+}
+
+.radar-node:hover .radar-nametag,
+.radar-node.is-nametag-open .radar-nametag,
+.broadcast-map-node:hover .radar-nametag,
+.broadcast-map-node.is-nametag-open .radar-nametag {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-100%) translateY(-4px);
+}
+
+/* floating wrapper */
+.radar-float-wrapper {
+  animation: float-bob 2.5s ease-in-out infinite;
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes float-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.radar-avatar {
+  position: relative;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  border: 1.5px solid #ffffff !important;
+  border-radius: 50%;
+  background: #0a0e27;
+  filter: grayscale(80%) brightness(0.8);
+  transition: all 0.3s ease;
+}
+
+.radar-node:hover .radar-avatar,
+.radar-node.active .radar-avatar {
+  border-color: #ffffff !important;
+  box-shadow: 0 0 12px
+    color-mix(in srgb, var(--user-color) 40%, transparent);
+  filter: grayscale(0%) brightness(1.1);
+  transform: scale(1.08);
+}
+
+/* droplet ripple synced to float bottom */
+.radar-droplet {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  width: 12px;
+  height: 4px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    color-mix(in srgb, var(--user-color) 35%, transparent),
+    transparent
+  );
+  transform: translateX(-50%);
+  animation: droplet-ripple 2.5s ease-in-out infinite;
+  z-index: 1;
+}
+
+@keyframes droplet-ripple {
+  0%,
+  40% {
+    transform: translateX(-50%) scaleX(0.6);
+    opacity: 0;
+  }
+  50% {
+    transform: translateX(-50%) scaleX(1);
+    opacity: 0.7;
+  }
+  70% {
+    transform: translateX(-50%) scaleX(1.8);
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateX(-50%) scaleX(0.6);
+    opacity: 0;
+  }
+}
+
+.cluster-node {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.cluster-avatar {
+  position: relative;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  border: 1.5px solid #ffffff !important;
+  border-radius: 50%;
+  background: #0a0e27;
+  box-shadow: 0 0 10px
+    color-mix(in srgb, var(--user-color) 30%, transparent);
+}
+
+.cluster-count {
+  position: absolute;
+  right: -8px;
+  bottom: -4px;
+  z-index: 3;
+  padding: 2px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  background: rgba(5, 7, 20, 0.8);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-family: monospace;
+  font-weight: 700;
+  font-size: 11px;
+}
+
+@keyframes radarPing {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.5);
+    opacity: 0;
+  }
+}
+
+@keyframes hqPing {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+.radar-pulse,
+.cluster-pulse {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  z-index: 1;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--user-color);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  animation: radarPing 2s infinite cubic-bezier(0, 0, 0.2, 1);
+}
+
+.radar-pulse.online-green-pulse {
+  border: 2px solid #10b981 !important;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.45);
+}
+.tactical-popup .leaflet-popup-content-wrapper {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease-out;
+  transform-origin: center bottom;
+}
+
+/* Specific transform origins: Event centers over marker; Broadcast targets speech bubble tail */
+.event-tactical-popup .leaflet-popup-content-wrapper {
+  transform-origin: center bottom;
+}
+.broadcast-tactical-popup .leaflet-popup-content-wrapper {
+  transform-origin: 26px bottom;
+}
+
+/* Genie Out: Smooth, decoupled, and trimmed to scale(0) & opacity(0) with zero map coupling */
+.tactical-popup.popup-shrinking {
+  pointer-events: none !important;
+}
+.tactical-popup.popup-shrinking .leaflet-popup-content-wrapper {
+  transform: scale(0) translateY(16px) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.26s ease-in !important;
+  will-change: transform, opacity;
+}
+.tactical-popup.popup-shrinking .event-card,
+.tactical-popup.popup-shrinking .popup-video,
+.tactical-popup.popup-shrinking .broadcast-popup-box {
+  transition: none !important;
+  pointer-events: none !important;
+}
+.tactical-popup .leaflet-popup-tip-container {
+  display: none;
+}
+.tactical-popup .leaflet-popup-content {
+  width: auto !important;
+  margin: 0;
+}
+
+
+
+/* Close Button repositioned more leftward, 15% bigger, and theme-color corrected */
+.snap-tactical-map .leaflet-popup-close-button {
+  right: 18px !important;
+  top: 14px !important;
+  font-size: 25px !important; /* 15% bigger close button */
+  font-weight: 700 !important;
+  z-index: 1000 !important;
+  transition: all 0.2s ease-in-out !important;
+}
+.snap-tactical-map.dark-theme .leaflet-popup-close-button,
+.dark-theme .leaflet-popup-close-button {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+.snap-tactical-map:not(.dark-theme) .leaflet-popup-close-button,
+.light-theme .leaflet-popup-close-button {
+  color: #000000 !important;
+  opacity: 1 !important;
+}
+.snap-tactical-map .leaflet-popup-close-button:hover {
+  color: #ef4444 !important;
+  opacity: 1 !important;
+}
+
